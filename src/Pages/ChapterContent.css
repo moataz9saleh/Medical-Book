@@ -1,0 +1,268 @@
+/* Main Container */
+.chapter-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Chapter Header */
+.chapter-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.chapter-number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #374151;
+  margin: 0 0 8px 0;
+}
+
+.chapter-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #4B5563;
+  margin: 0;
+}
+
+/* Content Wrapper */
+.content-wrapper {
+  position: relative;
+  background-color: #F0F9F0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+/* Navigation Arrows */
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  z-index: 10;
+}
+
+.nav-arrow:hover {
+  background-color: #D1FAE5;
+}
+
+.nav-arrow-left {
+  left: 8px;
+}
+
+.nav-arrow-right {
+  right: 8px;
+}
+
+.arrow-icon {
+  width: 24px;
+  height: 24px;
+  color: #6B7280;
+}
+
+/* Content Table */
+.content-table {
+  width: 90%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0 32px;
+  table-layout: fixed;
+}
+
+.content-table td {
+  vertical-align: top;
+  padding: 16px;
+  border-bottom: 1px solid #D1FAE5;
+}
+
+.content-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Section Labels */
+.section-label {
+  width: 75%;
+  font-size: 1.5rem;
+  color: #374151;
+  font-size: 1rem;
+  background-color: transparent;
+  
+}
+
+/* Section Content */
+.section-content {
+  background-color: transparent;
+  font-weight: 600;
+  width: 20%;
+  font-size: 1.2rem;
+  
+  
+}
+
+.content-text {
+  color: #374151;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.main-description {
+  margin: 0 0 16px 0;
+}
+
+/* Predisposing Section */
+.predisposing-section {
+  margin-top: 16px;
+}
+
+.predisposing-title {
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #374151;
+}
+
+.predisposing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.predisposing-list li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.list-marker {
+  color: #10B981;
+  margin-right: 8px;
+  font-weight: bold;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Page Counter */
+.page-counter {
+  text-align: center;
+}
+
+.page-counter span {
+  font-size: 0.875rem;
+  color: #6B7280;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chapter-container {
+    padding: 16px;
+  }
+  
+  .content-table {
+    margin: 0 16px;
+  }
+  
+  .section-label {
+    width: 140px;
+    font-size: 0.9rem;
+  }
+  
+  .content-text {
+    font-size: 0.9rem;
+  }
+  
+  .nav-arrow-left {
+    left: 4px;
+  }
+  
+  .nav-arrow-right {
+    right: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-table {
+    margin: 0 8px;
+  }
+  
+  .section-label {
+    width: 120px;
+    padding-right: 12px;
+  }
+  
+  .section-content {
+    padding-left: 12px;
+  }
+  
+  .chapter-number {
+    font-size: 1.75rem;
+  }
+  
+  .chapter-title {
+    font-size: 2rem;
+  }
+}
+
+/* Ensure disease images are responsive and fully visible */
+.images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.image-container {
+  width: 100%;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.image-container img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain; /* Show the whole image without cropping */
+  border-radius: 6px;
+}
+
+/* Make tables scrollable on very small screens */
+.content-wrapper {
+  overflow-x: auto;
+}
+
+.content-table {
+  min-width: 300px;
+}
+
+/* Extra responsive tweaks */
+@media (max-width: 768px) {
+  .disease-card {
+    padding: 12px;
+  }
+
+  .content-table td {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .images-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-table td {
+    font-size: 0.85rem;
+  }
+
+  .chapter-header {
+    margin-bottom: 20px;
+  }
+}
