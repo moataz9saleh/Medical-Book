@@ -23,8 +23,4 @@ const bookAPI = {
   },
 
 };
-
-
-
-
 export { bookAPI };
