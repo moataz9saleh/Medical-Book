@@ -14,7 +14,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/chapters" replace />} />
           <Route path="/chapters" element={<ChaptersPage />} />
-          <Route path="/chapter/:id" element={<DiseasesList />} />
+          <Route path="/chapter/:id" element={<ChapterContent />} />
           <Route path="/filtered-content" element={<FilteredContent />} />
           <Route path="*" element={<Navigate to="/chapters" replace />} />
         </Routes>
