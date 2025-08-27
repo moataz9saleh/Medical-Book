@@ -10,7 +10,7 @@ const apiClient = axios.create({
   },
 });
 
-// Basic logging interceptors
+// Logging interceptors
 apiClient.interceptors.request.use(
   (config) => {
     console.log(`API Request: ${config.method?.toUpperCase()} ${config.baseURL}${config.url}`);
@@ -27,7 +27,7 @@ apiClient.interceptors.response.use(
   }
 );
 
-// Helper function to extract array from various response formats
+// Helper to normalize different response formats
 const extractArray = (data) => {
   if (Array.isArray(data)) return data;
   if (data.results && Array.isArray(data.results)) return data.results;
@@ -39,6 +39,19 @@ const extractArray = (data) => {
   return [data];
 };
 
+export const getDiseasesInChapter = async (chapterId) => {
+  try {
+    const response = await apiClient.get(`/chapters/${chapterId}`);
+    return { success: true, diseases: response.data.diseases };
+  } catch (error) {
+    console.error("Error fetching diseases in chapter:", error.message);
+    return { success: false, diseases: [] };
+  }
+};
+
+
+
+// Get all diseases grouped by chapter (if you have such route)
 export const getDiseasesByChapter = async () => {
   try {
     const response = await apiClient.get('/filter/diseases');
@@ -49,42 +62,40 @@ export const getDiseasesByChapter = async () => {
   }
 };
 
+// Search diseases by query
 export const searchDiseases = async (query) => {
   try {
     // Try primary search endpoint
     try {
-      const response = await apiClient.get('/filter/search', {
-        params: { query }
-      });
+      const response = await apiClient.get('/filter/search', { params: { query } });
       return extractArray(response.data);
-    } catch (primaryError) {
-      console.log('Primary search failed, trying fallback');
+    }  catch (primaryError) {
+        console.warn('Primary search failed:', primaryError.message);
+        console.log('Trying fallback');
     }
 
     // Fallback: get all diseases and filter locally
     const allDiseases = await getDiseasesByChapter();
     const diseases = extractArray(allDiseases);
-    
-    const filtered = diseases.filter(disease => {
+
+    return diseases.filter(disease => {
       const nameMatch = disease.name?.toLowerCase().includes(query.toLowerCase());
-      const attributeMatch = disease.attributes && 
-        Object.values(disease.attributes).some(attr => 
+      const attributeMatch = disease.attributes &&
+        Object.values(disease.attributes).some(attr =>
           typeof attr === 'string' && attr.toLowerCase().includes(query.toLowerCase())
         );
       return nameMatch || attributeMatch;
     });
-    
-    return filtered;
   } catch (error) {
     console.error('Search failed:', error);
     throw error;
   }
 };
 
+// ✅ FIX: This should probably fetch a disease by ID (not chapter)
 export const getDiseaseById = async (diseaseId) => {
   try {
-    // Try most likely endpoint first
-    const response = await apiClient.get(`/chapters/${diseaseId}/content`);
+    const response = await apiClient.get(`/diseases/${diseaseId}`);
     return response.data;
   } catch (error) {
     console.error('Error fetching disease by ID:', error);

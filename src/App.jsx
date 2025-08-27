@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import ChaptersPage from './Pages/ChaptersPage';
 import ChapterContent from './Pages/ChapterContent';
 import FilteredContent from './Pages/FilteredContentPage';
+import DiseasesList from './Pages/DiseaseInChapter';
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/chapters" replace />} />
           <Route path="/chapters" element={<ChaptersPage />} />
-          <Route path="/chapter/:id" element={<ChapterContent />} />
+          <Route path="/chapter/:id" element={<DiseasesList />} />
           <Route path="/filtered-content" element={<FilteredContent />} />
           <Route path="*" element={<Navigate to="/chapters" replace />} />
         </Routes>
