@@ -62,6 +62,16 @@ export const getDiseasesByChapter = async () => {
   }
 };
 
+export const getDiseaseById = async (diseaseId) => {
+  try {
+    const response = await apiClient.get(`${BASE_URL}/filter/${diseaseId}`);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching disease:", error);
+    throw error;
+  }
+};
+
 // Search diseases by query
 export const searchDiseases = async (query) => {
   try {
@@ -93,12 +103,12 @@ export const searchDiseases = async (query) => {
 };
 
 // ✅ FIX: This should probably fetch a disease by ID (not chapter)
-export const getDiseaseById = async (diseaseId) => {
-  try {
-    const response = await apiClient.get(`/diseases/${diseaseId}`);
-    return response.data;
-  } catch (error) {
-    console.error('Error fetching disease by ID:', error);
-    throw error;
-  }
-};
+// export const getDiseaseById = async (diseaseId) => {
+//   try {
+//     const response = await apiClient.get(`/diseases/${diseaseId}`);
+//     return response.data;
+//   } catch (error) {
+//     console.error('Error fetching disease by ID:', error);
+//     throw error;
+//   }
+// };
