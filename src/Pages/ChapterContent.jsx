@@ -141,32 +141,29 @@ const ChapterContent = () => {
               )}
 
               {disease.images && disease.images.length > 0 && (
-                <div className="mt-6">
-                  <h4 className="text-lg font-semibold mb-3 text-gray-700">
-                    Images:
-                  </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4">
-                    {disease.images.map((image, imgIndex) => (
-                      <div
-                      key={imgIndex}
-                      className="w-full bg-gray-50 flex items-center justify-center p-3 rounded-lg border border-gray-200"
-                      >
-                  {image.base64 ? (
-                  <img
-                  src={`data:${image.contentType};base64,${image.base64}`}
-                  alt={`${disease.name} - ${imgIndex + 1}`}
-                  className="w-full h-40 object-cover rounded-t-2xl"
-                  />
-                  ) : (
-                  <div className="text-gray-500">
-                  Image {imgIndex + 1}
-                  </div>
-                  )}
-                  </div>
-                  ))}
-                  </div>
-                </div>
-              )}
+  <div className="mt-6">
+    <h4 className="text-lg font-semibold mb-3 text-gray-700">Images:</h4>
+    <div className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4">
+      {disease.images.map((image, imgIndex) => (
+        <div
+          key={imgIndex}
+          className="w-full bg-gray-50 flex items-center justify-center p-3 rounded-lg border border-gray-200"
+        >
+          {image.base64 ? (
+            <img
+              src={`data:${image.contentType};base64,${image.base64}`}
+              alt={`${disease.name} - ${imgIndex + 1}`}
+              className="w-full max-h-[600px] object-contain rounded-2xl" 
+            />
+          ) : (
+            <div className="text-gray-500">Image {imgIndex + 1}</div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
             </div>
           )}
         </div>
