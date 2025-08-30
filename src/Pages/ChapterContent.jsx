@@ -26,7 +26,7 @@ const ChapterContent = () => {
         throw new Error(result?.error || "Unknown error from API");
       }
 
-      setDisease(result);
+      setDisease(result.disease);
     } catch (error) {
       console.error("Failed to fetch disease:", error);
       let errorMessage = "Failed to fetch disease";
@@ -98,7 +98,7 @@ const ChapterContent = () => {
         {/* Disease Header */}
         <div className="text-center mb-8">
           <h1 className="text-2xl md:text-2xl font-semibold text-gray-600 m-0">
-            {disease?.name || "Disease Reference"}
+            {disease?.name.replace(/:$/, "") || "Disease Reference"}
           </h1>
         </div>
 

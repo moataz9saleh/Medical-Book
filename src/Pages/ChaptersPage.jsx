@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from "../Components/Header.jsx";
 import Footer from "../Components/Footer.jsx";
 import { bookAPI } from '../api/Books.Api.js';
+import { Bird } from "lucide-react"; // ✅ import Bird icon
 
 function useChapters(initialParams = {}) {
   const [chapters, setChapters] = useState([]);
@@ -96,116 +97,140 @@ export default function ChaptersPage() {
   );
 
   return (
-    <div className={`h-screen m-0 font-sans${filterOpen ? ' modal-open' : ''}`}>
-      <style jsx>{`
-        .auto-fit-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-        }
-        @media (max-width: 768px) {
-          .auto-fit-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (max-width: 480px) {
-          .auto-fit-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-      `}</style>
+    <div className={`min-h-screen bg-gray-50 font-sans${filterOpen ? ' modal-open' : ''}`}>
       <div className="flex flex-col min-h-screen">
         <Header onSearchClick={() => setFilterOpen(true)} />
 
-        <main className="p-8 max-w-[90%] mx-auto h-max flex-1 md:p-4">
-          <h2 className="text-center text-[2.5rem] font-semibold mb-2 text-[#1f2937] md:text-[2rem]">
-            Bird Disease Reference Library
-          </h2>
-          <p className="text-center text-[#6b7280] mb-8">
-            Comprehensive guides to help you identify, understand, and treat common and rare bird diseases with ease.
-          </p>
-
-          {loading && (
-            <div className="text-center mt-8">
-              <p>Loading chapters...</p>
+        <main className="flex-1 py-12 px-4">
+          <div className="max-w-6xl mx-auto">
+            {/* Header Section */}
+            <div className="text-center mb-16">
+              <h1 className="text-5xl font-bold text-gray-900 mb-4">
+                Bird Disease Reference Library
+              </h1>
+              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                Comprehensive guides to help you identify, understand, and treat common and rare bird diseases with ease.
+              </p>
             </div>
-          )}
 
-          {error && (
-            <div className="text-center mt-8">
-              <p className="error">Error: {error}</p>
-              <button 
-                onClick={refetch} 
-                className="mt-4 bg-[#2563eb] text-white py-1.5 px-4 border-0 rounded-md cursor-pointer hover:bg-[#1d4ed8]"
-              >
-                Try Again
-              </button>
-            </div>
-          )}
-
-          {!loading && !error && filteredChapters.length === 0 && (
-            <div className="text-center mt-8">
-              {selectedChapters.length > 0 ? (
-                <>
-                  <p>No chapters match your current selection.</p>
-                  <button onClick={() => setSelectedChapters([])}>Clear Selection</button>
-                </>
-              ) : (
-                <p>No chapters available.</p>
-              )}
-            </div>
-          )}
-
-          <div className="grid auto-fit-grid gap-6">
-            {filteredChapters.map((chapter, idx) => (
-              <div 
-                key={chapter._id || idx} 
-                className="bg-[#f3f0f0] rounded-xl shadow-[0_4px_10px_rgba(0,0,0,0.05)] p-6 flex flex-col justify-between transition-transform duration-200 ease-in-out items-center min-w-[150px] hover:-translate-y-1 max-[768px]:p-4 max-[480px]:w-full"
-              >
-                <div className="book-info">
-                  <svg></svg>
-                  <h3 className="text-[1.2rem] font-bold text-[#111827] mb-2 text-center max-[768px]:text-[1.1rem]">
-                    {chapter.title}
-                  </h3>
-                  <p className="text-base text-[#4b5563] mb-4 text-center max-[768px]:text-[0.95rem]">
-                    {chapter.description}
-                  </p>
-                </div>
-                <div className="book-actions">
-                  <div className="text-base text-[#4b4e52] text-center max-[768px]:text-[0.9rem]">
-                    {chapter.diseaseCount} diseases
-                  </div>
-                  <button
-                    onClick={() => navigate(`/chapter/${chapter._id}`)}
-                    className="mt-4 bg-[#2d6a4f] text-white py-2 px-4 border-0 rounded-md cursor-pointer text-base w-full max-w-[200px] hover:bg-[#065f46] max-[768px]:text-[0.9rem]"
-                  >
-                   Navigate
-                  </button>
-                </div>
+            {loading && (
+              <div className="text-center py-16">
+                <div className="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 border-t-[#2E8B57] mx-auto mb-4"></div>
+                <p className="text-lg text-gray-600">Loading chapters...</p>
               </div>
-            ))}
-          </div>
+            )}
 
-          {pagination && pagination.totalPages > 1 && (
-            <div className="flex justify-center gap-4 mt-8 flex-wrap max-[480px]:flex-col max-[480px]:gap-2">
-              <button
-                disabled={pagination.currentPage === 1}
-                onClick={() => refetch({ page: pagination.currentPage - 1 })}
-                className="bg-[#2d6a4f] text-white py-2 px-5 border-0 rounded-md cursor-pointer disabled:bg-[#9ca3af] disabled:cursor-not-allowed"
-              >
-                Previous
-              </button>
-              <span className="self-center text-base text-[#374151] max-[480px]:text-[0.9rem]">
-                Page {pagination.currentPage} of {pagination.totalPages}
-              </span>
-              <button
-                disabled={pagination.currentPage === pagination.totalPages}
-                onClick={() => refetch({ page: pagination.currentPage + 1 })}
-                className="bg-[#2d6a4f] text-white py-2 px-5 border-0 rounded-md cursor-pointer disabled:bg-[#9ca3af] disabled:cursor-not-allowed"
-              >
-                Next
-              </button>
+            {error && (
+              <div className="text-center py-16">
+                <p className="text-red-600 text-lg mb-4">Error: {error}</p>
+                <button 
+                  onClick={refetch} 
+                  className="bg-[#2E8B57] text-white py-3 px-6 rounded-lg hover:bg-[#3CB371] transition-colors duration-200"
+                >
+                  Try Again
+                </button>
+              </div>
+            )}
+
+            {!loading && !error && filteredChapters.length === 0 && (
+              <div className="text-center py-16">
+                {selectedChapters.length > 0 ? (
+                  <>
+                    <p className="text-lg text-gray-600 mb-4">No chapters match your current selection.</p>
+                    <button 
+                      onClick={() => setSelectedChapters([])}
+                      className="bg-[#045b42] text-white py-2 px-4 rounded-lg hover:bg-[#3CB371\] transition-colors duration-200"
+                    >
+                      Clear Selection
+                    </button>
+                  </>
+                ) : (
+                  <p className="text-lg text-gray-600">No chapters available.</p>
+                )}
+              </div>
+            )}
+
+            {/* Chapters Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
+              {filteredChapters.map((chapter, idx) => (
+                <div 
+                  key={chapter._id || idx} 
+                  className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group hover:-translate-y-1"
+                >
+                  {/* Card Header with Bird Icon and Background - Alternating Colors */}
+                  <div 
+                    className={`relative h-32 flex items-center justify-center ${
+                      idx % 2 === 0 
+                        ? 'bg-[#045b42]' 
+                        : 'bg-[#a7d7c9]'
+                    }`}
+                  >
+                    <div className="absolute inset-0 bg-black opacity-10"></div>
+                    <div className="relative z-10">
+                      <Bird 
+                        className={`w-10 h-10 ${
+                          idx % 2 === 0 
+                            ? 'text-white' 
+                            : 'text-[#045b42]'
+                        }`} 
+                      />
+                    </div>
+                  </div>
+
+                  {/* Card Content */}
+                  <div className="p-4">
+                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#2E8B57] transition-colors duration-200 line-clamp-2">
+                      {chapter.title}
+                    </h3>
+                    <p className="text-gray-600 mb-3 text-xs leading-relaxed line-clamp-2">
+                      {chapter.description}
+                    </p>
+                    
+                    {/* Disease Count */}
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs text-gray-500">
+                        {chapter.diseaseCount} diseases
+                      </span>
+                      <span className="text-xs text-gray-400">
+                        120 pages
+                      </span>
+                    </div>
+
+                    {/* Navigate Button */}
+                    <button
+                      onClick={() => navigate(`/chapter/${chapter._id}`)}
+                      className="w-full bg-[#045b42] text-white py-2 px-3 rounded-lg hover:bg-[#3CB371] transition-all duration-200 font-medium text-sm group-hover:shadow-md"
+                    >
+                      Navigate
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
-          )}
+
+            {/* Pagination */}
+            {pagination && pagination.totalPages > 1 && (
+              <div className="flex justify-center items-center gap-4 mt-16">
+                <button
+                  disabled={pagination.currentPage === 1}
+                  onClick={() => refetch({ page: pagination.currentPage - 1 })}
+                  className="bg-[#2E8B57] text-white py-3 px-6 rounded-lg hover:bg-[#3CB371] disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors duration-200"
+                >
+                  Previous
+                </button>
+                <span className="text-gray-600 font-medium px-4">
+                  Page {pagination.currentPage} of {pagination.totalPages}
+                </span>
+                <button
+                  disabled={pagination.currentPage === pagination.totalPages}
+                  onClick={() => refetch({ page: pagination.currentPage + 1 })}
+                  className="bg-[#2E8B57] text-white py-3 px-6 rounded-lg hover:bg-[#3CB371] disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors duration-200"
+                >
+                  Next
+                </button>
+              </div>
+            )}
+          </div>
         </main>
 
         {filterOpen && (
